@@ -78,10 +78,7 @@ class DHT11:
 
     def __send_and_sleep(self, output, sleep):
         RPi.GPIO.output(self.__pin, output)
-        
-        start_time = time.perf_counter()
-        while time.perf_counter() - start_time < sleep:
-            pass
+        time.sleep(sleep)
 
     def __collect_input(self):
         # collect the data while unchanged found
